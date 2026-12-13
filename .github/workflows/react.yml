@@ -24,14 +24,14 @@ jobs:
         working-directory: "moviebuffs-ui-react"
     strategy:
       matrix:
-        node-version: [24.x, 22.x]
+        node-version: [24.x, 26.x]
 
     steps:
     - name: Checkout repository
       uses: actions/checkout@v7
 
     - name: Set up Node.js ${{ matrix.node-version }}
-      uses: actions/setup-node@v7.1.0
+      uses: actions/setup-node@v7.2.0
       with:
         node-version: ${{ matrix.node-version }}
 
