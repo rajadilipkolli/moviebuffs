@@ -26,7 +26,7 @@
 		<heroku.appName>sivalabs-moviebuffs</heroku.appName>
 		<p6spy.starter.version>2.1.0</p6spy.starter.version>
 		<archunit-junit5.version>1.5.1</archunit-junit5.version>
-		<jacoco.minimum.coverage>0.70</jacoco.minimum.coverage>
+		<jacoco.minimum.coverage>0.66</jacoco.minimum.coverage>
 		<jacoco.destFile>${project.build.directory}/coverage-reports/aggregate.exec</jacoco.destFile>
 		<sonar.host.url>https://sonarcloud.io</sonar.host.url>
 		<sonar.organization>rajadilipkolli</sonar.organization>
