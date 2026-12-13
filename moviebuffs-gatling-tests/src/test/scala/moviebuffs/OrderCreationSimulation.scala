@@ -1,7 +1,7 @@
 package moviebuffs
 
 import io.gatling.core.Predef._
-import io.gatling.core.feeder.BatchableFeederBuilder
+import io.gatling.core.feeder.SeparatedValuesFeederBuilder
 import io.gatling.core.structure.{ChainBuilder, ScenarioBuilder}
 import io.gatling.http.Predef._
 import io.gatling.http.protocol.HttpProtocolBuilder
@@ -35,11 +35,11 @@ class OrderCreationSimulation extends Simulation {
 }
 
 object Order {
-  val searchFeeder: BatchableFeederBuilder[String] = csv("data/search.csv").random
-  val genreFeeder: BatchableFeederBuilder[String] = csv("data/genres.csv").random
-  val productFeeder: BatchableFeederBuilder[String] = csv("data/products.csv").random
+  val searchFeeder: SeparatedValuesFeederBuilder[String] = csv("data/search.csv").random
+  val genreFeeder: SeparatedValuesFeederBuilder[String] = csv("data/genres.csv").random
+  val productFeeder: SeparatedValuesFeederBuilder[String] = csv("data/products.csv").random
 
-  val credentialsFeeder: BatchableFeederBuilder[String] = csv("data/credentials.csv").random
+  val credentialsFeeder: SeparatedValuesFeederBuilder[String] = csv("data/credentials.csv").random
   var randomString: Iterator[Map[String, String]] = Iterator.continually(Map("randstring" -> Random.alphanumeric.take(20).mkString))
   var randomQuantity: Iterator[Map[String, Int]] = Iterator.continually(Map("randomQuantity" -> ( Random.nextInt(4) + 1 )))
 

@@ -1,7 +1,7 @@
 package moviebuffs
 
 import io.gatling.core.Predef._
-import io.gatling.core.feeder.BatchableFeederBuilder
+import io.gatling.core.feeder.SeparatedValuesFeederBuilder
 import io.gatling.core.structure.{ChainBuilder, ScenarioBuilder}
 import io.gatling.http.Predef._
 import io.gatling.http.protocol.HttpProtocolBuilder
@@ -37,8 +37,8 @@ class MovieBuffsAPISimulation extends Simulation {
 }
 
 object Browse {
-  val searchFeeder: BatchableFeederBuilder[String] = csv("data/search.csv").random
-  val genreFeeder: BatchableFeederBuilder[String] = csv("data/genres.csv").random
+  val searchFeeder: SeparatedValuesFeederBuilder[String] = csv("data/search.csv").random
+  val genreFeeder: SeparatedValuesFeederBuilder[String] = csv("data/genres.csv").random
 
   val searchInGenre: ChainBuilder =
     feed(genreFeeder)
